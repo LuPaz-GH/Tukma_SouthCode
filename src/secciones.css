@@ -614,7 +614,7 @@
 .tk-pp-stack li:hover { color: var(--tk-lima); border-color: var(--tk-lima); transform: translateY(-2px); }
 
 .tk-pp-proyectos { margin: 0; border-bottom: 1px solid var(--tk-borde); }
-.tk-pp-proyectos a {
+.tk-pp-proyectos a, .tk-pp-pr-fila {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.5rem; align-items: center;
   padding: 1.6rem .75rem; border-top: 1px solid var(--tk-borde); color: inherit; text-decoration: none;
@@ -631,10 +631,12 @@
 .tk-pp-proyectos a:hover strong { color: var(--tk-lima); transform: translateX(8px); }
 .tk-pp-pr-texto { color: #c9d4ea; max-width: 620px; }
 .tk-pp-pr-stack { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--tk-celeste); }
+/* proyectos sin link: la etiqueta va como pastillita */
+.tk-pp-pr-fila .tk-pp-pr-dominio { color: var(--tk-celeste); padding: .2rem .65rem; border-radius: 999px; border: 1px solid rgba(92, 225, 255, .3); white-space: normal; text-align: center; }
 .tk-pp-pr-dominio { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--tk-gris); white-space: nowrap; transition: color .3s; }
 .tk-pp-proyectos a:hover .tk-pp-pr-dominio { color: var(--tk-lima); }
 @media (max-width: 767.98px) {
-  .tk-pp-proyectos a { grid-template-columns: 2rem 1fr; }
+  .tk-pp-proyectos a, .tk-pp-pr-fila { grid-template-columns: 2rem 1fr; }
   .tk-pp-pr-dominio { grid-column: 2; }
 }
 

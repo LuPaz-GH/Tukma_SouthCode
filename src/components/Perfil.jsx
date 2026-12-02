@@ -191,19 +191,29 @@ export default function Perfil({ slug }) {
           <Paginado items={p.proyectos} porPagina={3} titulo={t.perfil.proyectos} num={num()} nombreItems={t.perfil.proyectosItems}>
             {(visibles, desde) => (
             <ul className="tk-pp-proyectos list-unstyled">
-              {visibles.map((pr, j) => (
-                <li key={pr.nombre}>
-                  <a href={pr.url} target="_blank" rel="noopener noreferrer">
+              {visibles.map((pr, j) => {
+                // Si el proyecto tiene link, la fila entera lo abre; si no, se muestra su etiqueta (ej.: "En producción")
+                const contenido = (
+                  <>
                     <span className="tk-pp-pr-num">{dos(desde + j + 1)}</span>
                     <span className="tk-pp-pr-cuerpo">
-                      <strong>{pr.nombre}</strong>
+                      <strong>{tr(pr.nombre)}</strong>
                       <span className="tk-pp-pr-texto">{tr(pr.texto)}</span>
                       <span className="tk-pp-pr-stack">{pr.stack.join(' · ')}</span>
                     </span>
-                    <span className="tk-pp-pr-dominio">{pr.dominio} <i className="bi bi-arrow-up-right" /></span>
-                  </a>
-                </li>
-              ))}
+                    <span className="tk-pp-pr-dominio">
+                      {pr.url ? <>{pr.dominio} <i className="bi bi-arrow-up-right" /></> : tr(pr.etiqueta)}
+                    </span>
+                  </>
+                )
+                return (
+                  <li key={desde + j}>
+                    {pr.url
+                      ? <a href={pr.url} target="_blank" rel="noopener noreferrer">{contenido}</a>
+                      : <div className="tk-pp-pr-fila">{contenido}</div>}
+                  </li>
+                )
+              })}
             </ul>
             )}
           </Paginado>

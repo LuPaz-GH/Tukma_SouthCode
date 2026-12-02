@@ -96,21 +96,135 @@ export const equipo = [
       { src: '/equipo/luciana/foto-35.jpg', texto: { es: 'Modo descanso: activado', en: 'Rest mode: on' } },
     ],
   },
-  // Falta: apellido, rol, links, descripción, stack, proyectos y fotos de cada uno
+  // Falta: apellido, rol, links, descripción, stack, proyectos y fotos
   {
     slug: 'jazmin', nombre: 'Jazmín', rol: ROL_A_DEFINIR,
     titulo: '', lema: '', foto: '/equipo/jazmin.jpg', datos: [UBICACION],
     links: {}, descripcion: [], stack: [], proyectos: [], galeria: [],
   },
+  // Datos tomados de su portfolio: https://majoandrada.netlify.app/
   {
-    slug: 'majo', nombre: 'Majo', rol: ROL_A_DEFINIR,
-    titulo: '', lema: '', foto: '/equipo/majo.jpg', datos: [UBICACION],
-    links: {}, descripcion: [], stack: [], proyectos: [], galeria: [],
+    slug: 'majo',
+    nombre: 'Majo Andrada',
+    rol: { es: 'Desarrolladora Backend', en: 'Backend Developer' },
+    titulo: { es: 'Téc. Univ. en Programación · UTN-FRT (proyecto final)', en: 'Associate Degree in Programming · UTN-FRT (final project)' },
+    lema: { es: 'Hago sistemas que resuelven problemas reales.', en: 'I build systems that solve real problems.' },
+    foto: '/equipo/majo.jpg',
+    datos: [
+      UBICACION,
+      [{ es: 'Formación', en: 'Education' }, { es: 'Tecnicatura Universitaria en Programación (UTN-FRT), en etapa de proyecto final', en: 'Associate Degree in Programming (UTN-FRT), final project stage' }],
+      [{ es: 'Otra formación', en: 'Also studied' }, { es: 'Licenciatura en Biotecnología (UNT), en pausa', en: 'Biotechnology degree (UNT), on hold' }],
+      [{ es: 'Especialidad', en: 'Focus' }, { es: 'Backend: APIs, bases de datos y sistemas de gestión', en: 'Backend: APIs, databases and management systems' }],
+    ],
+    links: {
+      linkedin: 'https://www.linkedin.com/in/majoandrada',
+      github: 'https://github.com/MajoAndrada18',
+      web: 'https://majoandrada.netlify.app/',
+    },
+    descripcion: [
+      {
+        es: 'Soy desarrolladora backend en Tucumán. Diseño y construyo sistemas de gestión y sitios web para negocios, pensados para que sean simples de usar todos los días.',
+        en: "I'm a backend developer from Tucumán. I design and build management systems and websites for businesses, made to be simple to use every day.",
+      },
+      {
+        es: 'Terminé de cursar la Tecnicatura Universitaria en Programación en la UTN Facultad Regional Tucumán, y hoy estoy desarrollando el sistema de stock de una panadería junto a un cliente real.',
+        en: "I finished my coursework for the Associate Degree in Programming at UTN Tucumán, and I'm currently building the stock system for a bakery with a real client.",
+      },
+      {
+        es: 'Me gusta entender cómo funciona cada negocio y convertir sus problemas del día a día en herramientas: control de stock, alertas, reportes. Trabajo por etapas: construyo una parte, la pruebo y recién ahí sigo con la próxima.',
+        en: 'I like understanding how each business works and turning its everyday problems into tools: stock control, alerts, reports. I work in stages: I build one piece, test it, and only then move on to the next.',
+      },
+    ],
+    stack: ['Node.js', 'Express', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'API REST', 'PDFKit'],
+    proyectos: [
+      {
+        nombre: 'Giorgini Panetteria',
+        texto: { es: 'Sistema de stock para una panadería, hecho con un cliente real. Backend completo: API con Node.js y Express, base de datos MySQL, vencimientos por lote (FIFO/FEFO), alertas de stock en Excel y PDF, y carga masiva desde Excel.', en: 'Stock system for a bakery, built with a real client. Full backend: Node.js and Express API, MySQL database, batch expiry tracking (FIFO/FEFO), stock alerts in Excel and PDF, and bulk upload from Excel.' },
+        stack: ['Node.js', 'Express', 'MySQL', 'JavaScript'],
+        etiqueta: { es: 'Cliente real · 2026 – hoy', en: 'Real client · 2026 – present' },
+      },
+      {
+        nombre: { es: 'Sistema de gestión comercial', en: 'Retail management system' },
+        texto: { es: 'Sistema de ventas y gestión para un comercio: clientes, ventas, productos, facturación, stock y cuenta corriente. Su parte: la API de clientes con cuenta corriente y el dashboard de inicio.', en: 'Sales and management system for a store: clients, sales, products, invoicing, stock and current accounts. Her part: the clients API with current accounts and the home dashboard.' },
+        stack: ['Node.js', 'Express', 'API REST'],
+        etiqueta: { es: 'Proyecto UTN · equipo de 3', en: 'UTN project · team of 3' },
+      },
+      {
+        nombre: 'Obra al día',
+        texto: { es: 'Sistema de gestión para un electricista independiente: agenda con confirmación por WhatsApp, historial de clientes, materiales, horas, fotos, presupuestos y recibos en PDF, y seguimiento de cobros.', en: 'Management system for a self-employed electrician: calendar with WhatsApp confirmation, client history, materials, hours, photos, PDF quotes and receipts, and payment tracking.' },
+        stack: ['Node.js', 'Express', 'MySQL', 'PDFKit'],
+        etiqueta: { es: 'Proyecto personal · usuario real', en: 'Personal project · real user' },
+      },
+    ],
+    galeria: [
+      { src: '/equipo/majo/obra-al-dia-mockup.jpg', texto: { es: 'Obra al día: inicio, agenda y ficha de cliente', en: 'Obra al día: home, calendar and client file' } },
+      { src: '/equipo/majo/giorgini.jpg', texto: { es: 'Giorgini Panetteria: movimientos de stock', en: 'Giorgini Panetteria: stock movements' } },
+      { src: '/equipo/majo/gestion-comercial.jpg', texto: { es: 'Sistema de gestión comercial: dashboard', en: 'Retail management system: dashboard' } },
+    ],
   },
+  // Datos tomados de su portfolio: https://iyofacus4.github.io/Portfolio/
   {
-    slug: 'facundo', nombre: 'Facundo', rol: ROL_A_DEFINIR,
-    titulo: '', lema: '', foto: '/equipo/facundo.jpg', datos: [UBICACION],
-    links: {}, descripcion: [], stack: [], proyectos: [], galeria: [],
+    slug: 'facundo',
+    nombre: 'Facundo Diaz Vega',
+    rol: { es: 'Desarrollador .NET & Multiplataforma', en: '.NET & Cross-platform Developer' },
+    titulo: { es: 'Téc. Univ. en Programación · UTN-FRT', en: 'Associate Degree in Programming · UTN-FRT' },
+    lema: { es: 'Software que resuelve problemas reales.', en: 'Software that solves real problems.' },
+    foto: '/equipo/facundo.jpg',
+    datos: [
+      UBICACION,
+      [{ es: 'Formación', en: 'Education' }, { es: 'Tecnicatura Universitaria en Programación (UTN-FRT), recibido', en: 'Associate Degree in Programming (UTN-FRT), graduated' }],
+      [{ es: 'Especialidad', en: 'Focus' }, { es: 'Apps multiplataforma con C#, .NET MAUI y Blazor', en: 'Cross-platform apps with C#, .NET MAUI and Blazor' }],
+      [{ es: 'También', en: 'Also' }, { es: 'Soporte IT: armado y optimización de PC', en: 'IT support: PC building and optimization' }],
+    ],
+    links: {
+      linkedin: 'https://www.linkedin.com/in/facundo-d%C3%ADaz-vega-385606294/',
+      github: 'https://github.com/iYoFacuS4',
+      web: 'https://iyofacus4.github.io/Portfolio/',
+    },
+    descripcion: [
+      {
+        es: 'Soy desarrollador .NET y multiplataforma, recibido de la Tecnicatura Universitaria en Programación (UTN-FRT). Me especializo en aplicaciones multiplataforma con C#, .NET MAUI y Blazor.',
+        en: "I'm a .NET and cross-platform developer, graduated from the Associate Degree in Programming (UTN-FRT). I specialize in cross-platform applications with C#, .NET MAUI and Blazor.",
+      },
+      {
+        es: 'Me enfoco en arquitecturas offline-first y soluciones escalables con sincronización en la nube: sistemas que siguen funcionando aunque se corte internet.',
+        en: 'I focus on offline-first architectures and scalable solutions with cloud sync: systems that keep working even when the internet goes down.',
+      },
+      {
+        es: 'Además, tengo experiencia en soporte IT: diagnóstico, armado y optimización de PC, sistemas operativos y atención al cliente.',
+        en: 'I also have IT support experience: diagnostics, PC building and optimization, operating systems and customer service.',
+      },
+    ],
+    stack: ['C#', '.NET MAUI', 'Blazor', 'React', 'JavaScript', 'XAML', 'MVVM', 'SQLite', 'MySQL', 'Firebase Firestore', 'Git', 'GitHub'],
+    proyectos: [
+      {
+        nombre: 'Howards Music House',
+        texto: { es: 'Plataforma de gestión para gastronomía: ventas, stock, mesas y control de caja. Funciona sin conexión y sincroniza con la nube.', en: 'Management platform for a hospitality business: sales, stock, tables and cash control. Works offline and syncs with the cloud.' },
+        stack: ['.NET MAUI', 'SQLite', 'Firebase', 'QuestPDF'],
+        etiqueta: { es: 'En producción', en: 'In production' },
+      },
+      {
+        nombre: { es: 'Gestión para gimnasio', en: 'Gym management' },
+        texto: { es: 'Aplicación de escritorio para administrar socios y registros, con almacenamiento local y una operación diaria ágil.', en: 'Desktop application to manage members and records, with local storage and a fast day-to-day workflow.' },
+        stack: ['C#', '.NET MAUI', 'SQLite'],
+        etiqueta: { es: 'Multiplataforma', en: 'Cross-platform' },
+      },
+    ],
+    // Capturas del sistema Howards (de su portfolio)
+    galeria: [
+      ['Ventas y carrito de compras', 'Sales and shopping cart'],
+      ['Gestión del catálogo de productos', 'Product catalog management'],
+      ['Administración del personal', 'Staff management'],
+      ['Historial de ventas y filtros', 'Sales history and filters'],
+      ['Gestión de jornadas', 'Shift management'],
+      ['Cierre y resumen de jornada', 'Shift closing and summary'],
+      ['Dashboard con métricas del negocio', 'Business metrics dashboard'],
+      ['Balance de ventas por categoría', 'Sales balance by category'],
+      ['Exportación de reportes', 'Report export'],
+      ['Asignación de mesas', 'Table assignment'],
+      ['Mapa visual de mesas', 'Visual table map'],
+      ['Detalle de consumo por mesa', 'Consumption details per table'],
+    ].map(([es, en], i) => ({ src: `/equipo/facundo/howards-${i + 1}.jpg`, texto: { es: `Howards: ${es}`, en: `Howards: ${en}` } })),
   },
 ]
 
