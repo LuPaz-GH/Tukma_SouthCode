@@ -1,0 +1,27 @@
+# Le indica a Netlify cómo construir y publicar el sitio
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Funciones de servidor (bot de WhatsApp y avisos del formulario): ver AUTOMATIZACION-WHATSAPP.md
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Cabeceras de seguridad para todas las páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# El código compilado no cambia de nombre sin cambiar de contenido: se cachea un año
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
