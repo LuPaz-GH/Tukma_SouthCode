@@ -6,7 +6,7 @@ import { useIdioma } from '../idioma.jsx'
   Barra de navegación:
   - marca la sección en la que estás (con una rayita que se desliza)
   - barra de progreso de lectura en el borde de abajo
-  - se esconde al bajar y vuelve al subir
+  - siempre visible (para poder cambiar de sección desde cualquier parte)
   - botón "Hablemos" y cambio de idioma ES/EN
   - en celular, menú a pantalla completa
 */
@@ -15,16 +15,14 @@ export default function NavBar() {
   const ruta = useRuta()
   const enHome = ruta.split('#')[0] === '/'
   const [activa, setActiva] = useState(null)
-  const [oculta, setOculta] = useState(false)
   const [compacta, setCompacta] = useState(false)
   const [abierto, setAbierto] = useState(false)
   const listaRef = useRef(null)
   const rayitaRef = useRef(null)
   const progresoRef = useRef(null)
 
-  // Scroll: progreso, ocultar/mostrar y sección activa
+  // Scroll: progreso de lectura y sección activa
   useEffect(() => {
-    let ultimoY = window.scrollY
     let frame = null
     const medir = () => {
       frame = null
@@ -32,10 +30,6 @@ export default function NavBar() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (progresoRef.current) progresoRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`
       setCompacta(y > 40)
-      if (Math.abs(y - ultimoY) > 6) {
-        setOculta(y > ultimoY && y > 240)
-        ultimoY = y
-      }
       if (enHome) {
         const linea = window.innerHeight * 0.35
         let actual = null
@@ -90,7 +84,7 @@ export default function NavBar() {
 
   return (
     <>
-      <header className={`tk-nav${oculta && !abierto ? ' tk-oculta' : ''}${compacta ? ' tk-compacta' : ''}`}>
+      <header className={`tk-nav${compacta ? ' tk-compacta' : ''}`}>
         <div className="container tk-nav-fila">
           <a href="/" className="tk-nav-marca" onClick={ir('/')} aria-label={t.nav.inicio}>
             <img src="/logo-icono.png" alt="" width="34" height="34" />
