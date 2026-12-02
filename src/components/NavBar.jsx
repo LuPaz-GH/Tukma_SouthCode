@@ -17,10 +17,10 @@ export default function NavBar() {
   const [activa, setActiva] = useState(null)
   const [oculta, setOculta] = useState(false)
   const [compacta, setCompacta] = useState(false)
-  const [progreso, setProgreso] = useState(0)
   const [abierto, setAbierto] = useState(false)
   const listaRef = useRef(null)
   const rayitaRef = useRef(null)
+  const progresoRef = useRef(null)
 
   // Scroll: progreso, ocultar/mostrar y sección activa
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function NavBar() {
       frame = null
       const y = window.scrollY
       const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgreso(max > 0 ? Math.min(1, y / max) : 0)
+      if (progresoRef.current) progresoRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`
       setCompacta(y > 40)
       if (Math.abs(y - ultimoY) > 6) {
         setOculta(y > ultimoY && y > 240)
@@ -136,7 +136,7 @@ export default function NavBar() {
             </button>
           </div>
         </div>
-        <span className="tk-nav-progreso" style={{ transform: `scaleX(${progreso})` }} aria-hidden="true" />
+        <span ref={progresoRef} className="tk-nav-progreso" style={{ transform: 'scaleX(0)' }} aria-hidden="true" />
       </header>
 
       {/* Menú de celular a pantalla completa */}

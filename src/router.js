@@ -13,6 +13,19 @@ export function navegar(url) {
 export const linkInterno = (url) => (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   e.preventDefault()
+  const [ruta, ancla] = url.split('#')
+  if ((ruta || '/') === window.location.pathname) {
+    // Misma página: desplazarse directo (aunque la dirección no cambie, ej.: tocar el logo estando arriba,
+    // o tocar dos veces el mismo link del menú)
+    const el = ancla && document.getElementById(ancla)
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState({}, '', url)
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
+    return
+  }
   navegar(url)
 }
 

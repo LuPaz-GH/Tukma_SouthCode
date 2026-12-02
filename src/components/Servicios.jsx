@@ -54,27 +54,34 @@ export default function Servicios() {
   const [activo, setActivo] = useState(null)
   const previaRef = useRef(null)
 
-  // La vista previa sigue al mouse con un poco de inercia (y se inclina al moverse)
+  // La vista previa sigue al mouse con un poco de inercia (y se inclina al moverse).
+  // La posición del mouse se guarda siempre; la animación solo corre mientras hay un servicio activo.
+  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0 })
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
-    const pos = { x: 0, y: 0, tx: 0, ty: 0 }
+    const mover = (e) => { pos.current.tx = e.clientX; pos.current.ty = e.clientY }
+    window.addEventListener('mousemove', mover, { passive: true })
+    return () => window.removeEventListener('mousemove', mover)
+  }, [])
+  useEffect(() => {
+    if (activo === null || !window.matchMedia('(hover: hover)').matches) return
+    const p = pos.current
+    if (p.x === 0 && p.y === 0) { p.x = p.tx; p.y = p.ty }
     let frame
-    const mover = (e) => { pos.tx = e.clientX; pos.ty = e.clientY }
     const loop = () => {
-      pos.x += (pos.tx - pos.x) * 0.14
-      pos.y += (pos.ty - pos.y) * 0.14
-      const giro = Math.max(-12, Math.min(12, (pos.tx - pos.x) * 0.06))
+      p.x += (p.tx - p.x) * 0.14
+      p.y += (p.ty - p.y) * 0.14
+      const giro = Math.max(-12, Math.min(12, (p.tx - p.x) * 0.06))
       const el = previaRef.current
       if (el) {
-        el.style.transform = `translate(${pos.x}px, ${pos.y}px)`
+        el.style.transform = `translate(${p.x}px, ${p.y}px)`
         el.style.setProperty('--giro', `${giro}deg`)
       }
       frame = requestAnimationFrame(loop)
     }
-    window.addEventListener('mousemove', mover)
     frame = requestAnimationFrame(loop)
-    return () => { window.removeEventListener('mousemove', mover); cancelAnimationFrame(frame) }
-  }, [])
+    return () => cancelAnimationFrame(frame)
+  }, [activo !== null]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section id="servicios" className="py-6">

@@ -84,8 +84,7 @@ export default function App() {
     <>
       <div className="tk-fondo" aria-hidden="true">
         <div className="tk-grilla" />
-        <div className="tk-grilla-foco" />
-        <div className="tk-foco" />
+        <div className="tk-foco-mouse" id="tk-foco-mouse" />
         <CieloSur />
         <div className="tk-scanlines" />
       </div>

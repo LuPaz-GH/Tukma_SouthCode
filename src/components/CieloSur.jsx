@@ -39,7 +39,7 @@ export default function CieloSur() {
     const mouse = { x: -9999, y: -9999, px: 0, py: 0 } // px/py: parallax suavizado
 
     const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       ancho = window.innerWidth
       alto = window.innerHeight
       canvas.width = ancho * dpr
@@ -47,7 +47,8 @@ export default function CieloSur() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       const area = ancho * alto
-      estrellas = Array.from({ length: Math.round(area / 2600) }, () => {
+      const liviano = ancho < 768 || (navigator.hardwareConcurrency || 8) <= 4
+      estrellas = Array.from({ length: Math.round(area / (liviano ? 6000 : 3800)) }, () => {
         const tinte = Math.random()
         return {
           x: Math.random() * ancho,
@@ -59,7 +60,7 @@ export default function CieloSur() {
           color: tinte < 0.75 ? '235, 242, 255' : tinte < 0.95 ? CELESTE : VERDE,
         }
       })
-      nodos = Array.from({ length: Math.min(90, Math.round(area / 16000)) }, () => ({
+      nodos = Array.from({ length: Math.min(liviano ? 35 : 60, Math.round(area / 22000)) }, () => ({
         x: Math.random() * ancho,
         y: Math.random() * alto,
         vx: azar(-0.15, 0.15),
@@ -143,9 +144,8 @@ export default function CieloSur() {
         let y = (s.y - scroll * 0.08 * s.z + mouse.py * s.z) % alto
         if (y < 0) y += alto
         ctx.fillStyle = `rgba(${s.color}, ${brillo * (0.25 + s.z * 0.55)})`
-        ctx.beginPath()
-        ctx.arc(x, y, s.r * (0.6 + s.z * 0.6), 0, Math.PI * 2)
-        ctx.fill()
+        const tam = s.r * (0.6 + s.z * 0.6) * 1.6
+        ctx.fillRect(x - tam / 2, y - tam / 2, tam, tam)
       }
 
       // Red de nodos
@@ -159,8 +159,10 @@ export default function CieloSur() {
         const a = nodos[i]
         for (let j = i + 1; j < nodos.length; j++) {
           const b = nodos[j]
-          const d = Math.hypot(a.x - b.x, a.y - b.y)
-          if (d < DISTANCIA_RED) {
+          const dx = a.x - b.x, dy = a.y - b.y
+          const d2 = dx * dx + dy * dy
+          if (d2 < DISTANCIA_RED * DISTANCIA_RED) {
+            const d = Math.sqrt(d2)
             ctx.strokeStyle = `rgba(${CELESTE}, ${(1 - d / DISTANCIA_RED) * 0.22})`
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
           }
@@ -194,24 +196,32 @@ export default function CieloSur() {
       })
     }
 
+    // El fondo se dibuja a ~30 cuadros por segundo: se ve igual de suave y usa la mitad de procesador
     const animar = (t) => {
       frame = requestAnimationFrame(animar)
-      const dt = Math.min(3, (t - ultimo) / 16.67)
+      if (t - ultimo < 31) return
+      const dt = Math.min(4, (t - ultimo) / 16.67)
       ultimo = t
       dibujar(t, dt)
     }
 
-    const raiz = document.documentElement
+    // El foco de luz con la grilla verde es un círculo chico que se mueve con el mouse
+    // (mover un elemento chico es mucho más liviano que redibujar toda la pantalla)
+    const foco = document.getElementById('tk-foco-mouse')
+    const RADIO = 260, CELDA = 56
     const alMover = (e) => {
       mouse.x = e.clientX; mouse.y = e.clientY
-      // El foco de luz y la grilla verde (CSS) siguen al mouse
-      raiz.style.setProperty('--mx', `${e.clientX}px`)
-      raiz.style.setProperty('--my', `${e.clientY}px`)
+      if (!foco) return
+      const fx = e.clientX - RADIO, fy = e.clientY - RADIO
+      foco.style.transform = `translate3d(${fx}px, ${fy}px, 0)`
+      // la grilla del foco se corre para quedar alineada con la grilla de fondo
+      const gx = -(((fx % CELDA) + CELDA) % CELDA), gy = -(((fy % CELDA) + CELDA) % CELDA)
+      foco.style.backgroundPosition = `0 0, ${gx}px ${gy}px, ${gx}px ${gy}px`
+      foco.style.opacity = 1
     }
     const alSalir = () => {
       mouse.x = -9999; mouse.y = -9999
-      raiz.style.setProperty('--mx', '-999px')
-      raiz.style.setProperty('--my', '-999px')
+      if (foco) foco.style.opacity = 0
     }
     const alVolver = () => { ultimo = performance.now(); proximaFugaz = ultimo + 1500 }
 

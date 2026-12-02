@@ -40,23 +40,23 @@ h1, h2, h3, .tk-title { font-family: 'Chakra Petch', sans-serif; font-weight: 70
 /* Auroras de neón (verde y violeta del logo) que se mueven lento */
 .tk-fondo::before, .tk-fondo::after {
   content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
-  filter: blur(90px); opacity: .55; pointer-events: none;
+  opacity: .5; pointer-events: none; will-change: transform;
 }
 .tk-fondo::before {
   top: -25vmax; left: -20vmax;
-  background: radial-gradient(circle, rgba(61, 255, 31, .35), transparent 65%);
+  background: radial-gradient(circle, rgba(61, 255, 31, .28), rgba(61, 255, 31, .08) 40%, transparent 70%);
   animation: tk-aurora-a 22s ease-in-out infinite alternate;
 }
 .tk-fondo::after {
   bottom: -30vmax; right: -20vmax;
-  background: radial-gradient(circle, rgba(180, 77, 255, .4), transparent 65%);
+  background: radial-gradient(circle, rgba(180, 77, 255, .32), rgba(180, 77, 255, .09) 40%, transparent 70%);
   animation: tk-aurora-b 28s ease-in-out infinite alternate;
 }
 @keyframes tk-aurora-a { to { transform: translate(18vw, 12vh) scale(1.2); } }
 @keyframes tk-aurora-b { to { transform: translate(-22vw, -18vh) scale(1.15); } }
 
 /* Grilla tipo "blueprint" que se desvanece hacia los bordes */
-.tk-grilla, .tk-grilla-foco {
+.tk-grilla {
   position: absolute; inset: 0; pointer-events: none;
   background-image:
     linear-gradient(rgba(92, 225, 255, .07) 1px, transparent 1px),
@@ -65,18 +65,18 @@ h1, h2, h3, .tk-title { font-family: 'Chakra Petch', sans-serif; font-weight: 70
   -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 20%, transparent 80%);
   mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, #000 20%, transparent 80%);
 }
-/* La misma grilla, en verde brillante, solo alrededor del mouse */
-.tk-grilla-foco {
+/* Foco que sigue al mouse: un círculo chico con luz verde y la grilla iluminada.
+   Lo mueve CieloSur.jsx con transform (mucho más liviano que redibujar toda la pantalla). */
+.tk-foco-mouse {
+  position: absolute; left: 0; top: 0; width: 520px; height: 520px; pointer-events: none;
+  opacity: 0; transition: opacity .4s; will-change: transform;
   background-image:
+    radial-gradient(circle, rgba(61, 255, 31, .09), transparent 70%),
     linear-gradient(rgba(61, 255, 31, .35) 1px, transparent 1px),
     linear-gradient(90deg, rgba(61, 255, 31, .35) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
-  mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
-}
-/* Foco de luz suave que sigue al mouse */
-.tk-foco {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(500px circle at var(--mx, -999px) var(--my, -999px), rgba(61, 255, 31, .07), transparent 70%);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 35%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 35%, transparent 70%);
 }
 /* Líneas de escaneo muy sutiles, estilo monitor */
 .tk-scanlines {
@@ -107,7 +107,7 @@ main .lead, main .text-secondary { color: #dfe7f5 !important; }
 .tk-eyebrow::before { content: "// "; }
 
 /* Navbar */
-.tk-navbar { background: rgba(2, 3, 8, .75); backdrop-filter: blur(10px); border-bottom: 1px solid var(--tk-borde); }
+.tk-navbar { background: rgba(2, 3, 8, .75); border-bottom: 1px solid var(--tk-borde); }
 .tk-navbar .nav-link { color: var(--tk-gris); }
 .tk-navbar .nav-link:hover { color: var(--tk-lima); }
 
@@ -178,7 +178,6 @@ main .lead, main .text-secondary { color: #dfe7f5 !important; }
   font-size: 1.15rem; color: #fff;
   background: rgba(4, 6, 14, .85); border: 1px solid rgba(92, 225, 255, .6);
   box-shadow: 0 0 14px rgba(92, 225, 255, .55), inset 0 0 10px rgba(92, 225, 255, .3);
-  backdrop-filter: blur(4px);
   /* contra-rotación: el ícono queda derecho mientras la órbita gira */
   transform: rotate(calc(var(--i) * -360deg / var(--n)));
   animation: tk-derecho 32s linear infinite;
@@ -218,8 +217,7 @@ main .lead, main .text-secondary { color: #dfe7f5 !important; }
 .tk-chip {
   font-family: "JetBrains Mono", monospace; font-size: .82rem; color: #dcecff;
   padding: .4rem .85rem; border-radius: 999px;
-  background: rgba(10, 13, 24, .7); border: 1px solid rgba(92, 225, 255, .3);
-  backdrop-filter: blur(6px); transition: border-color .2s, box-shadow .2s, color .2s;
+  background: rgba(10, 13, 24, .7); border: 1px solid rgba(92, 225, 255, .3); transition: border-color .2s, box-shadow .2s, color .2s;
 }
 .tk-chip i { color: var(--tk-lima); margin-right: .3rem; }
 .tk-chip:hover { color: #fff; border-color: var(--tk-lima); box-shadow: 0 0 14px rgba(61, 255, 31, .3); }
@@ -387,7 +385,7 @@ main .lead, main .text-secondary { color: #dfe7f5 !important; }
 
 /* Tarjetas */
 .tk-card {
-  background: rgba(10, 13, 24, .7); backdrop-filter: blur(8px);
+  background: rgba(10, 13, 24, .7);
   border: 1px solid var(--tk-borde) !important; border-radius: 16px;
   transition: transform .2s, box-shadow .2s, border-color .2s;
 }
