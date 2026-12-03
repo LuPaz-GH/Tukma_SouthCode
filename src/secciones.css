@@ -273,7 +273,9 @@
 .tk-polaroid.tk-atras {
   z-index: calc(2 - var(--atras)); filter: brightness(.9);
   transform: translate(calc(var(--lado) * 30%), -5%) rotate(calc(var(--lado) * 9deg)) scale(.9);
+  cursor: pointer;
 }
+.tk-polaroid.tk-atras:hover { filter: brightness(1); transform: translate(calc(var(--lado) * 36%), -8%) rotate(calc(var(--lado) * 11deg)) scale(.92); }
 /* Las que vienen: escondidas, listas para entrar desde abajo */
 .tk-polaroid.tk-espera { z-index: 0; opacity: 0; transform: translateY(40px) rotate(8deg) scale(.95); }
 .tk-hito-foto { display: none; }

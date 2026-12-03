@@ -188,7 +188,7 @@ export default function Perfil({ slug }) {
         )}
 
         {p.proyectos.length > 0 && (
-          <Paginado items={p.proyectos} porPagina={3} titulo={t.perfil.proyectos} num={num()} nombreItems={t.perfil.proyectosItems}>
+          <Paginado key={`${p.slug}-proyectos`} items={p.proyectos} porPagina={3} titulo={t.perfil.proyectos} num={num()} nombreItems={t.perfil.proyectosItems}>
             {(visibles, desde) => (
             <ul className="tk-pp-proyectos list-unstyled">
               {visibles.map((pr, j) => {
@@ -220,7 +220,7 @@ export default function Perfil({ slug }) {
         )}
 
         {p.galeria.length > 0 && (
-          <Paginado items={p.galeria} porPagina={6} titulo={t.perfil.galeria} num={num()} nombreItems={t.perfil.fotos}>
+          <Paginado key={`${p.slug}-galeria`} items={p.galeria} porPagina={6} titulo={t.perfil.galeria} num={num()} nombreItems={t.perfil.fotos}>
             {(visibles, desde) => (
               <div className="tk-pp-galeria">
                 {visibles.map((f, j) => (

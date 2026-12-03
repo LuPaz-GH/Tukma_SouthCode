@@ -144,16 +144,14 @@ export const equipo = [
         url: 'https://listengram.netlify.app/', dominio: 'listengram.netlify.app',
       },
     ],
-    // Fotos en /public/equipo/jazmin. Para cambiar un epígrafe, editar "texto".
+    // Fotos en /public/equipo/jazmin. Sin epígrafes: solo fotos de ella.
     galeria: [
-      { src: '/equipo/jazmin/foto-67.jpg', texto: '' },
-      { src: '/equipo/jazmin/listengram.jpg', texto: { es: 'Listengram: red social para amantes de la música', en: 'Listengram: a social network for music lovers' } },
-      { src: '/equipo/jazmin/foto-65.jpg', texto: { es: 'Noche de recital', en: 'Concert night' } },
-      { src: '/equipo/jazmin/foto-66.jpg', texto: '' },
-      { src: '/equipo/jazmin/giorgini.jpg', texto: { es: 'Giorgini Panetteria: sistema de stock', en: 'Giorgini Panetteria: stock system' } },
-      { src: '/equipo/jazmin/foto-69.jpg', texto: '' },
-      { src: '/equipo/jazmin/foto-68.jpg', texto: '' },
-      { src: '/equipo/jazmin/foto-70.jpg', texto: '' },
+      { src: '/equipo/jazmin/foto-67.jpg' },
+      { src: '/equipo/jazmin/foto-65.jpg' },
+      { src: '/equipo/jazmin/foto-66.jpg' },
+      { src: '/equipo/jazmin/foto-69.jpg' },
+      { src: '/equipo/jazmin/foto-68.jpg' },
+      { src: '/equipo/jazmin/foto-70.jpg' },
     ],
   },
   // Datos tomados de su portfolio: https://majoandrada.netlify.app/
@@ -210,11 +208,8 @@ export const equipo = [
         etiqueta: { es: 'Proyecto personal · usuario real', en: 'Personal project · real user' },
       },
     ],
-    galeria: [
-      { src: '/equipo/majo/obra-al-dia-mockup.jpg', texto: { es: 'Obra al día: inicio, agenda y ficha de cliente', en: 'Obra al día: home, calendar and client file' } },
-      { src: '/equipo/majo/giorgini.jpg', texto: { es: 'Giorgini Panetteria: movimientos de stock', en: 'Giorgini Panetteria: stock movements' } },
-      { src: '/equipo/majo/gestion-comercial.jpg', texto: { es: 'Sistema de gestión comercial: dashboard', en: 'Retail management system: dashboard' } },
-    ],
+    // Fotos en /public/equipo/majo/ (todavía no las tenemos; sin fotos, la galería no se muestra)
+    galeria: [],
   },
   // Datos tomados de su portfolio: https://iyofacus4.github.io/Portfolio/
   {
@@ -264,21 +259,8 @@ export const equipo = [
         etiqueta: { es: 'Multiplataforma', en: 'Cross-platform' },
       },
     ],
-    // Capturas del sistema Howards (de su portfolio)
-    galeria: [
-      ['Ventas y carrito de compras', 'Sales and shopping cart'],
-      ['Gestión del catálogo de productos', 'Product catalog management'],
-      ['Administración del personal', 'Staff management'],
-      ['Historial de ventas y filtros', 'Sales history and filters'],
-      ['Gestión de jornadas', 'Shift management'],
-      ['Cierre y resumen de jornada', 'Shift closing and summary'],
-      ['Dashboard con métricas del negocio', 'Business metrics dashboard'],
-      ['Balance de ventas por categoría', 'Sales balance by category'],
-      ['Exportación de reportes', 'Report export'],
-      ['Asignación de mesas', 'Table assignment'],
-      ['Mapa visual de mesas', 'Visual table map'],
-      ['Detalle de consumo por mesa', 'Consumption details per table'],
-    ].map(([es, en], i) => ({ src: `/equipo/facundo/howards-${i + 1}.jpg`, texto: { es: `Howards: ${es}`, en: `Howards: ${en}` } })),
+    // Fotos en /public/equipo/facundo/ (todavía no las tenemos; sin fotos, la galería no se muestra)
+    galeria: [],
   },
 ]
 

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import Capitulo from './Capitulo.jsx'
 import { useProgresoScroll } from '../hooks.js'
@@ -21,18 +21,31 @@ const FIN_CAMINOS = 0.78 // parte del progreso en que las 4 líneas llegan a la 
 // Cada hito tiene una foto del grupo (títulos y textos en textos.js) (foco = qué parte de la foto mostrar al recortarla)
 const HITOS = [
   { y: 200, foto: '/equipo/luciana/foto-15.jpg', foco: '50% 40%' },
-  { y: 360, foto: '/equipo/luciana/foto-16.jpg', foco: '50% 38%' },
+  { y: 360, foto: '/equipo/luciana/foto-16.jpg', foco: '50% 18%' },
   { y: 500, foto: '/equipo/luciana/foto-30.jpg', foco: '50% 45%' },
 ]
 
 // Pila de fotos tipo polaroid: la del hito actual queda arriba, las anteriores van quedando atrás
-function PilaDeFotos({ actual, hitos }) {
+// Haciendo clic en una foto de atrás, pasa al frente (hasta que el scroll llegue a otro hito)
+function PilaDeFotos({ hitoActual, hitos }) {
+  const [elegida, setElegida] = useState(null)
+  useEffect(() => setElegida(null), [hitoActual])
+  const actual = elegida ?? hitoActual
+  // Ya vistas: hasta el hito alcanzado. La de arriba es la elegida; las demás vistas van atrás.
+  const vistas = HITOS.map((_, i) => i <= hitoActual)
+  const atrasDe = (i) => (i < actual ? actual - i : i - actual)
+
   return (
     <div className="tk-pila" aria-hidden="true">
       {HITOS.map((h, i) => {
-        const estado = i < actual ? 'tk-atras' : i === actual ? 'tk-arriba' : 'tk-espera'
+        const estado = !vistas[i] ? 'tk-espera' : i === actual ? 'tk-arriba' : 'tk-atras'
         return (
-          <figure key={h.y} className={`tk-polaroid ${estado}`} style={{ '--i': i, '--atras': actual - i, '--lado': i % 2 ? 1 : -1 }}>
+          <figure
+            key={h.y}
+            className={`tk-polaroid ${estado}`}
+            style={{ '--i': i, '--atras': atrasDe(i), '--lado': i % 2 ? 1 : -1 }}
+            onClick={estado === 'tk-atras' ? () => setElegida(i) : undefined}
+          >
             <img src={h.foto} alt="" style={{ objectPosition: h.foco }} loading="lazy" />
             <figcaption><span>0{i + 1}</span> {hitos[i][0]}</figcaption>
           </figure>
@@ -77,7 +90,7 @@ export default function Historia() {
           <Col lg={5} className="tk-historia-texto">
             <Capitulo num="02" titulo={t.historia.titulo} />
             <p className="tk-historia-bajada">{t.historia.texto}</p>
-            <PilaDeFotos actual={hitoActual} hitos={t.historia.hitos} />
+            <PilaDeFotos hitoActual={hitoActual}hitos={t.historia.hitos} />
             {/* Explica el dibujo de la derecha; cambia cuando las líneas terminan de unirse */}
             <p className="tk-historia-pista">
               {pTronco >= 1 ? (
