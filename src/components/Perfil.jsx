@@ -26,7 +26,7 @@ function Visor({ fotos, indice, setIndice }) {
   return (
     <div className="tk-visor" role="dialog" aria-modal="true" aria-label={t.perfil.ampliar} onClick={cerrar}>
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={f.src} alt={tr(f.texto) || t.perfil.ampliar} />
+        <img src={f.src} alt={tr(f.texto || f.alt) || t.perfil.ampliar} />
         <figcaption>
           <span>{dos(indice + 1)} / {dos(fotos.length)}</span>
           {tr(f.texto)}
@@ -232,7 +232,7 @@ export default function Perfil({ slug }) {
                     onClick={() => setFoto(desde + j)}
                     aria-label={`${t.perfil.ampliar} ${desde + j + 1}`}
                   >
-                    <img src={f.src} alt={tr(f.texto) || `${p.nombre} ${desde + j + 1}`} />
+                    <img src={f.src} alt={tr(f.texto || f.alt) || `${p.nombre} ${desde + j + 1}`} />
                     {f.texto && <span>{tr(f.texto)}</span>}
                   </button>
                 ))}

@@ -254,7 +254,7 @@
 }
 
 /* Pila de fotos polaroid (escritorio, columna fija) */
-.tk-pila { position: relative; width: min(100%, 340px, 38vh); aspect-ratio: 4 / 3.55; margin: 2rem 0 .5rem 1rem; }
+.tk-pila { position: relative; width: min(68%, 300px, 36vh); aspect-ratio: 4 / 3.55; margin: 2.5rem auto 1rem; }
 .tk-polaroid {
   position: absolute; inset: 0; margin: 0; padding: 10px 10px 0; border-radius: 6px;
   background: #e9eef8; box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
@@ -269,10 +269,10 @@
 .tk-polaroid figcaption span { color: #1f9a0c; font-weight: 500; margin-right: .3rem; }
 /* La de arriba: derecha y al frente */
 .tk-polaroid.tk-arriba { z-index: 3; transform: rotate(calc(-3deg + var(--i) * 3deg)); }
-/* Las ya vistas: quedan atrás, corridas y apagadas */
+/* Las ya vistas: se abren en abanico (una a cada lado) para que se vean todas */
 .tk-polaroid.tk-atras {
-  z-index: calc(2 - var(--atras)); filter: brightness(.55);
-  transform: translate(calc(var(--atras) * -26px), calc(var(--atras) * -14px)) rotate(calc(var(--atras) * -7deg)) scale(calc(1 - var(--atras) * .05));
+  z-index: calc(2 - var(--atras)); filter: brightness(.9);
+  transform: translate(calc(var(--lado) * 30%), -5%) rotate(calc(var(--lado) * 9deg)) scale(.9);
 }
 /* Las que vienen: escondidas, listas para entrar desde abajo */
 .tk-polaroid.tk-espera { z-index: 0; opacity: 0; transform: translateY(40px) rotate(8deg) scale(.95); }

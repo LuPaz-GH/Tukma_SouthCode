@@ -32,7 +32,7 @@ function PilaDeFotos({ actual, hitos }) {
       {HITOS.map((h, i) => {
         const estado = i < actual ? 'tk-atras' : i === actual ? 'tk-arriba' : 'tk-espera'
         return (
-          <figure key={h.y} className={`tk-polaroid ${estado}`} style={{ '--i': i, '--atras': actual - i }}>
+          <figure key={h.y} className={`tk-polaroid ${estado}`} style={{ '--i': i, '--atras': actual - i, '--lado': i % 2 ? 1 : -1 }}>
             <img src={h.foto} alt="" style={{ objectPosition: h.foco }} loading="lazy" />
             <figcaption><span>0{i + 1}</span> {hitos[i][0]}</figcaption>
           </figure>
