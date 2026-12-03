@@ -96,11 +96,65 @@ export const equipo = [
       { src: '/equipo/luciana/foto-35.jpg', texto: { es: 'Modo descanso: activado', en: 'Rest mode: on' } },
     ],
   },
-  // Falta: apellido, rol, links, descripción, stack, proyectos y fotos
+  // Datos tomados de su portfolio: https://jazmin-vittar-portfolio.netlify.app/
   {
-    slug: 'jazmin', nombre: 'Jazmín', rol: ROL_A_DEFINIR,
-    titulo: '', lema: '', foto: '/equipo/jazmin.jpg', datos: [UBICACION],
-    links: {}, descripcion: [], stack: [], proyectos: [], galeria: [],
+    slug: 'jazmin',
+    nombre: 'Jazmín Vittar',
+    rol: { es: 'Desarrolladora Full Stack', en: 'Full Stack Developer' },
+    titulo: { es: 'Téc. Univ. en Programación · UTN-FRT (en curso)', en: 'Associate Degree in Programming · UTN-FRT (in progress)' },
+    lema: { es: 'Creo, desarrollo y transformo ideas a través de la tecnología.', en: 'I create, develop and transform ideas through technology.' },
+    foto: '/equipo/jazmin.jpg',
+    datos: [
+      UBICACION,
+      [{ es: 'Formación', en: 'Education' }, { es: 'Tecnicatura Universitaria en Programación (UTN-FRT) y Curso Fullstack (RollingCode School), en curso', en: 'Associate Degree in Programming (UTN-FRT) and Full Stack Course (RollingCode School), in progress' }],
+      [{ es: 'Desde 2027', en: 'From 2027' }, { es: 'Licenciatura en Diseño Gráfico (UNSTA)', en: "Bachelor's in Graphic Design (UNSTA)" }],
+      [{ es: 'Idiomas', en: 'Languages' }, { es: 'Español nativo · Inglés intermedio', en: 'Spanish (native) · English (intermediate)' }],
+    ],
+    links: {
+      linkedin: 'https://www.linkedin.com/in/jazmin-vittar',
+      github: 'https://github.com/jaz-vittar',
+      web: 'https://jazmin-vittar-portfolio.netlify.app/',
+    },
+    descripcion: [
+      {
+        es: 'Soy desarrolladora Full Stack en formación. Me gusta crear proyectos que combinen funcionalidad y una identidad visual cuidada.',
+        en: "I'm a Full Stack developer in training. I love building projects that combine functionality with a thoughtful visual identity.",
+      },
+      {
+        es: 'Me interesa la tecnología por lo que permite hacer: transformar ideas en proyectos reales. Hoy me estoy formando en desarrollo de software en la UTN y en RollingCode, donde trabajo tanto en frontend como en backend.',
+        en: "I'm drawn to technology for what it makes possible: turning ideas into real projects. I'm currently studying software development at UTN and RollingCode, where I work on both frontend and backend.",
+      },
+      {
+        es: 'También me apasiona el diseño: los detalles, las composiciones y cómo la estética influye en la experiencia de una persona. Creo que una buena solución digital no solo tiene que funcionar, también tiene que comunicar. Por eso, en 2027 voy a sumar la Licenciatura en Diseño Gráfico.',
+        en: "I'm also passionate about design: the details, the compositions and how aesthetics shape a person's experience. I believe a good digital solution doesn't just have to work — it also has to communicate. That's why in 2027 I'll begin a Bachelor's degree in Graphic Design.",
+      },
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express.js', 'MySQL', 'MongoDB', 'Bootstrap', 'Git', 'GitHub', 'Canva'],
+    proyectos: [
+      {
+        nombre: 'Giorgini Panetteria',
+        texto: { es: 'Aplicación web responsive para el depósito de una panadería real, hecha junto a una compañera, en reemplazo del registro en papel. Stock por lote con salida automática por FEFO, carga masiva desde Excel o CSV, alertas de stock bajo y vencimientos, y reportes en PDF y Excel.', en: 'Responsive web app for the warehouse of a real bakery, built with a classmate to replace paper records. Batch stock with automatic FEFO dispatch, bulk upload from Excel or CSV, low-stock and expiration alerts, and PDF and Excel reports.' },
+        stack: ['MySQL', 'JavaScript', 'HTML', 'CSS'],
+        etiqueta: { es: 'Cliente real', en: 'Real client' },
+      },
+      {
+        nombre: 'Listengram',
+        texto: { es: 'Red social para amantes de la música, hecha en equipo en RollingCode: puntuar canciones y álbumes, escribir reseñas, crear playlists y conectar con gente de gustos parecidos. Propuso la idea y desarrolló las páginas de perfil, configuración y error 404.', en: 'Social network for music lovers, built as a team at RollingCode: rate songs and albums, write reviews, create playlists and connect with people with similar taste. She proposed the idea and built the profile, settings and 404 pages.' },
+        stack: ['HTML', 'CSS', 'Bootstrap'],
+        url: 'https://listengram.netlify.app/', dominio: 'listengram.netlify.app',
+      },
+    ],
+    // Fotos en /public/equipo/jazmin. Para cambiar un epígrafe, editar "texto".
+    galeria: [
+      { src: '/equipo/jazmin/foto-67.jpg', texto: '' },
+      { src: '/equipo/jazmin/listengram.jpg', texto: { es: 'Listengram: red social para amantes de la música', en: 'Listengram: a social network for music lovers' } },
+      { src: '/equipo/jazmin/foto-65.jpg', texto: { es: 'Noche de recital', en: 'Concert night' } },
+      { src: '/equipo/jazmin/foto-66.jpg', texto: '' },
+      { src: '/equipo/jazmin/giorgini.jpg', texto: { es: 'Giorgini Panetteria: sistema de stock', en: 'Giorgini Panetteria: stock system' } },
+      { src: '/equipo/jazmin/foto-69.jpg', texto: '' },
+      { src: '/equipo/jazmin/foto-68.jpg', texto: '' },
+      { src: '/equipo/jazmin/foto-70.jpg', texto: '' },
+    ],
   },
   // Datos tomados de su portfolio: https://majoandrada.netlify.app/
   {
