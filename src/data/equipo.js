@@ -208,8 +208,8 @@ export const equipo = [
         etiqueta: { es: 'Proyecto personal · usuario real', en: 'Personal project · real user' },
       },
     ],
-    // Fotos en /public/equipo/majo/ (todavía no las tenemos; sin fotos, la galería no se muestra)
-    galeria: [],
+    // Fotos en /public/equipo/majo. Sin epígrafes: solo fotos de ella.
+    galeria: Array.from({ length: 11 }, (_, i) => ({ src: `/equipo/majo/foto-${String(i + 1).padStart(2, '0')}.jpg` })),
   },
   // Datos tomados de su portfolio: https://iyofacus4.github.io/Portfolio/
   {
