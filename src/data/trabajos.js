@@ -1,11 +1,12 @@
 /*
   Trabajos de Tukma como equipo (para clientes).
-  Cada trabajo es una estrella en la sección "Trabajos" de la home.
+  Cada trabajo se muestra en una compu y un celular, en la sección "Trabajos" de la home.
 
   Para sumar uno nuevo:
-  1. Sacar dos capturas del sitio (compu 1280px de ancho y celular 390px) y guardarlas en /public/trabajos.
-  2. Agregar un objeto acá. x, y = posición de la estrella en el cielo (en %, de 0 a 100).
-     Conviene dejarlas en la mitad de arriba, porque la ficha ocupa la parte de abajo.
+  1. Sacar dos capturas de la página ENTERA (no solo lo que entra en pantalla):
+     compu de 1000px de ancho y celular de 390px. Guardarlas en /public/trabajos.
+     Al pasar el mouse, la captura se desplaza dentro de la pantalla de arriba a abajo.
+  2. Agregar un objeto acá. El orden de la lista es el orden en la página.
   3. Los campos que estén vacíos (destacados, stack) no se muestran.
 */
 export const trabajos = [
@@ -27,7 +28,6 @@ export const trabajos = [
     ],
     stack: [], // completar con las tecnologías que usaron
     capturas: { pc: '/trabajos/leozadaa-pc.jpg', movil: '/trabajos/leozadaa-movil.jpg' },
-    x: 74, y: 24,
   },
   {
     nombre: 'MiTienda',
@@ -47,6 +47,5 @@ export const trabajos = [
     ],
     stack: [], // completar con las tecnologías que usaron
     capturas: { pc: '/trabajos/mitienda-pc.jpg', movil: '/trabajos/mitienda-movil.jpg' },
-    x: 46, y: 15,
   },
 ]
