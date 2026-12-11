@@ -29,4 +29,24 @@ export const trabajos = [
     capturas: { pc: '/trabajos/leozadaa-pc.jpg', movil: '/trabajos/leozadaa-movil.jpg' },
     x: 74, y: 24,
   },
+  {
+    nombre: 'MiTienda',
+    url: 'https://lively-gaufre-c5adea.netlify.app',
+    dominio: 'lively-gaufre-c5adea.netlify.app',
+    anio: 2026,
+    rubro: { es: 'Tienda online · e-commerce', en: 'Online store · e-commerce' },
+    texto: {
+      es: 'Una tienda online completa: buscador, categorías, ofertas con descuento, precios en cuotas sin interés, carrito, cuentas de usuario y seguimiento de compras.',
+      en: 'A complete online store: search, categories, discounted deals, interest-free installment prices, shopping cart, user accounts and order tracking.',
+    },
+    destacados: [
+      { es: 'Carrito y cuentas de usuario', en: 'Cart and user accounts' },
+      { es: 'Ofertas y cuotas sin interés', en: 'Deals and interest-free installments' },
+      { es: 'Seguimiento de pedidos', en: 'Order tracking' },
+      { es: 'Consultas por WhatsApp', en: 'WhatsApp inquiries' },
+    ],
+    stack: [], // completar con las tecnologías que usaron
+    capturas: { pc: '/trabajos/mitienda-pc.jpg', movil: '/trabajos/mitienda-movil.jpg' },
+    x: 46, y: 15,
+  },
 ]
