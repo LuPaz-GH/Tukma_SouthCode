@@ -43,7 +43,7 @@ export default function Faq() {
   return (
     <section id="faq" className="py-6">
       <Container>
-        <Capitulo num="06" titulo={f.titulo} bajada={f.bajada} />
+        <Capitulo num="07" titulo={f.titulo} bajada={f.bajada} />
 
         <div className="tk-faq-temas" role="group" aria-label={f.filtrar}>
           {Object.entries(f.temas).map(([id, label]) => (

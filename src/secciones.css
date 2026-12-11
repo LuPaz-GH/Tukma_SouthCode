@@ -953,3 +953,109 @@
   display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #ff8a8a;
   padding: .4rem .8rem; border-radius: 8px; background: rgba(255, 90, 90, .08); border: 1px solid rgba(255, 90, 90, .25);
 }
+
+/* ---------- Trabajos: "Estrellas que encendimos" ---------- */
+.tk-novas { aspect-ratio: 16 / 9; min-height: 520px; }
+.tk-novas .tk-carta-rotulo { z-index: 3; transition: opacity .6s; }
+.tk-encendida .tk-carta-rotulo { opacity: 0; }
+
+/* La captura del sitio, oculta hasta que la luz de la estrella se abre en círculo */
+.tk-nova-vista {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  clip-path: circle(0% at var(--x) var(--y));
+  transition: clip-path 1.5s cubic-bezier(.7, 0, .2, 1);
+}
+.tk-nova-vista.tk-on { clip-path: circle(150% at var(--x) var(--y)); }
+.tk-nova-vista img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  transform: scale(1.12); transform-origin: var(--x) var(--y);
+  transition: transform 2.4s cubic-bezier(.2, .7, .2, 1);
+}
+.tk-nova-vista.tk-on img { transform: scale(1); }
+/* Oscurece abajo (para leer la ficha) y deja un halo de luz alrededor de la estrella */
+.tk-nova-vista::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at var(--x) var(--y), rgba(61, 255, 31, .18), transparent 22%),
+    linear-gradient(to top, rgba(2, 3, 8, .96) 0%, rgba(2, 3, 8, .6) 38%, rgba(2, 3, 8, .1) 65%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px);
+}
+
+/* Estrella de un trabajo: más grande, con una onda que invita a tocarla */
+.tk-nova { z-index: 3; width: 56px; height: 56px; }
+.tk-nova::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(61, 255, 31, .6); animation: tk-onda 2.4s ease-out infinite;
+}
+.tk-nova.tk-on::before { animation: none; opacity: 0; }
+@keyframes tk-onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.tk-nova .tk-etiqueta { font-size: .95rem; color: #fff; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
+.tk-nova .tk-etiqueta small { color: rgba(61, 255, 31, .8); }
+
+/* La próxima estrella: apagada, solo el contorno */
+.tk-proxima { text-decoration: none; transition: opacity .5s; }
+.tk-proxima .tk-nucleo {
+  background: transparent; border: 1px dashed rgba(92, 225, 255, .75); box-shadow: none; animation: none;
+}
+.tk-proxima .tk-nucleo::before, .tk-proxima .tk-nucleo::after { display: none; }
+.tk-proxima .tk-etiqueta { color: var(--tk-gris); }
+.tk-proxima:hover .tk-nucleo, .tk-proxima:focus-visible .tk-nucleo { border-color: var(--tk-lima); box-shadow: 0 0 14px rgba(61, 255, 31, .6); }
+.tk-proxima:hover .tk-etiqueta, .tk-proxima:focus-visible .tk-etiqueta { color: var(--tk-lima); }
+.tk-encendida .tk-proxima { opacity: 0; pointer-events: none; }
+
+.tk-nova-pista {
+  position: absolute; z-index: 3; left: 50%; bottom: 46px; transform: translateX(-50%); margin: 0;
+  font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(92, 225, 255, .7); white-space: nowrap; animation: tk-titilar 2.2s ease-in-out infinite;
+}
+
+/* Ficha del trabajo, aparece cuando la luz ya se abrió */
+.tk-nova-ficha {
+  position: absolute; z-index: 4; left: 28px; bottom: 28px; width: min(470px, calc(100% - 56px));
+  padding: 1.2rem 1.35rem 1rem; border-radius: 14px;
+  background: rgba(3, 5, 12, .8); border: 1px solid rgba(61, 255, 31, .3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  animation: tk-ficha-entra .7s .75s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes tk-ficha-entra { from { opacity: 0; transform: translateY(18px); } }
+.tk-nova-cab {
+  display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .45rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(92, 225, 255, .75);
+}
+.tk-nova-vivo { color: var(--tk-lima); white-space: nowrap; }
+.tk-nova-vivo::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .4rem; border-radius: 50%;
+  background: var(--tk-lima); box-shadow: 0 0 8px var(--tk-lima); animation: tk-titilar 1.6s ease-in-out infinite;
+}
+.tk-nova-ficha h3 { font-size: 1.6rem; margin: 0 0 .4rem; color: #fff; }
+.tk-nova-ficha > p { color: #c9d4ea; font-size: .93rem; margin: 0 0 .8rem; }
+.tk-nova-datos { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0 0 .9rem; }
+.tk-nova-datos li { font-size: .8rem; color: var(--tk-texto); }
+.tk-nova-datos li::before { content: "✦ "; color: var(--tk-lima); }
+.tk-nova-stack { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--tk-gris); margin: -.3rem 0 .9rem; }
+.tk-nova-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.tk-nova-ver { font-weight: 600; font-size: .92rem; color: var(--tk-lima); text-decoration: none; }
+.tk-nova-ver i { display: inline-block; transition: transform .3s; }
+.tk-nova-ver:hover { color: #7dff5c; }
+.tk-nova-ver:hover i { transform: translate(3px, -3px); }
+.tk-nova-cerrar {
+  border: 0; background: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+  color: var(--tk-gris); cursor: pointer;
+}
+.tk-nova-cerrar:hover, .tk-nova-cerrar:focus-visible { color: var(--tk-celeste); }
+
+@media (max-width: 767.98px) {
+  .tk-novas { aspect-ratio: auto; height: 640px; min-height: 0; }
+  .tk-nova-ficha { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 1rem; }
+  .tk-nova-ficha h3 { font-size: 1.35rem; }
+  .tk-nova-ficha > p { font-size: .86rem; }
+  .tk-nova-pista { bottom: 34px; font-size: .65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-nova-vista, .tk-nova-vista img { transition: none; }
+  .tk-nova::before, .tk-nova-pista, .tk-nova-vivo::before { animation: none; }
+  .tk-nova-ficha { animation: none; }
+}

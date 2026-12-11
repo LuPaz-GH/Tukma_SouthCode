@@ -259,8 +259,8 @@ export const equipo = [
         etiqueta: { es: 'Multiplataforma', en: 'Cross-platform' },
       },
     ],
-    // Fotos en /public/equipo/facundo/ (todavía no las tenemos; sin fotos, la galería no se muestra)
-    galeria: [],
+    // Fotos en /public/equipo/facundo. Sin epígrafes, como la de Majo.
+    galeria: Array.from({ length: 9 }, (_, i) => ({ src: `/equipo/facundo/foto-${String(i + 1).padStart(2, '0')}.jpg` })),
   },
 ]
 

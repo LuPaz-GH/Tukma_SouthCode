@@ -6,7 +6,7 @@ import { useIdioma } from '../idioma.jsx'
   A medida que bajás, la línea verde avanza y se encienden las estrellas recorridas.
   (Solo en pantallas anchas; en celular está el menú de arriba.)
 */
-const XS = [18, 38, 12, 34, 16, 40, 24, 30] // zigzag de la constelación
+const XS = [18, 38, 12, 34, 16, 40, 24, 36, 20] // zigzag de la constelación
 const PASO = 46
 
 export default function RutaEstelar() {

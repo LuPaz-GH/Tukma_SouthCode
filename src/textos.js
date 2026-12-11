@@ -8,7 +8,7 @@ export const textos = {
     nav: {
       links: [
         ['nombre', 'Nombre'], ['historia', 'Historia'], ['servicios', 'Servicios'],
-        ['stack', 'Stack'], ['equipo', 'Equipo'], ['faq', 'FAQ'],
+        ['stack', 'Stack'], ['equipo', 'Equipo'], ['trabajos', 'Trabajos'], ['faq', 'FAQ'],
       ],
       cta: 'Hablemos',
       abrir: 'Abrir menú', cerrar: 'Cerrar menú', idioma: 'Cambiar idioma a inglés',
@@ -58,6 +58,15 @@ export const textos = {
         ['Software a medida', 'Sistemas de gestión adaptados a las necesidades de tu negocio.'],
         ['Diseño UX/UI', 'Interfaces claras y atractivas que hacen fácil usar tu producto.'],
       ],
+    },
+    trabajos: {
+      titulo: 'Estrellas que encendimos',
+      bajada: 'Cada sitio que lanzamos se suma a nuestro cielo. Tocá una estrella y mirá cómo brilla.',
+      rotulo: 'Novae Tukma · trabajos en línea',
+      pista: 'Tocá la estrella para encenderla',
+      encender: 'encender y ver el sitio', apagar: 'apagar',
+      enLinea: 'En línea', visitar: 'Visitar', volver: 'Volver al cielo',
+      proxima: '¿La próxima? La tuya',
     },
     proyectos: {
       titulo: 'Lo que ya construimos',
@@ -143,7 +152,7 @@ export const textos = {
     nav: {
       links: [
         ['nombre', 'Name'], ['historia', 'Story'], ['servicios', 'Services'],
-        ['stack', 'Stack'], ['equipo', 'Team'], ['faq', 'FAQ'],
+        ['stack', 'Stack'], ['equipo', 'Team'], ['trabajos', 'Work'], ['faq', 'FAQ'],
       ],
       cta: "Let's talk",
       abrir: 'Open menu', cerrar: 'Close menu', idioma: 'Switch language to Spanish',
@@ -193,6 +202,15 @@ export const textos = {
         ['Custom software', 'Management systems tailored to what your business needs.'],
         ['UX/UI design', 'Clear, attractive interfaces that make your product easy to use.'],
       ],
+    },
+    trabajos: {
+      titulo: 'Stars we have lit',
+      bajada: 'Every site we launch joins our sky. Tap a star and watch it shine.',
+      rotulo: 'Novae Tukma · live work',
+      pista: 'Tap the star to light it up',
+      encender: 'light it up and see the site', apagar: 'turn off',
+      enLinea: 'Live', visitar: 'Visit', volver: 'Back to the sky',
+      proxima: 'The next one? Yours',
     },
     proyectos: {
       titulo: "What we've already built",

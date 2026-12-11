@@ -64,7 +64,7 @@ export default function Contacto() {
   return (
     <section id="contacto" className="py-6 tk-contacto text-white">
       <Container>
-        <Capitulo num="07" titulo={c.titulo} />
+        <Capitulo num="08" titulo={c.titulo} />
         <Row className="g-5">
           <Col lg={5}>
             <p className="text-secondary mb-4">{c.texto}</p>

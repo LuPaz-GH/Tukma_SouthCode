@@ -12,6 +12,7 @@ import Tecnologias from './components/Tecnologias.jsx'
 import RutaEstelar from './components/RutaEstelar.jsx'
 import Perfil from './components/Perfil.jsx'
 import Faq from './components/Faq.jsx'
+import Trabajos from './components/Trabajos.jsx'
 import { BotonWhatsapp, Intro, NoEncontrada, saludarEnConsola } from './components/Extras.jsx'
 import { useRuta } from './router.js'
 import { useIdioma } from './idioma.jsx'
@@ -102,6 +103,7 @@ export default function App() {
             <Servicios />
             <Tecnologias />
             <Equipo />
+            <Trabajos />
             <Faq />
             <Contacto />
           </main>
