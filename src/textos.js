@@ -66,6 +66,10 @@ export const textos = {
       visitar: 'Visitar',
       proxima: '¿El próximo? El tuyo',
       proximaBajada: 'Contanos tu idea y la ponemos en línea.',
+      buscar: 'Buscá por nombre, rubro o tecnología', limpiar: 'Borrar búsqueda',
+      uno: 'trabajo', varios: 'trabajos', de: 'de',
+      sinResultados: 'No encontramos trabajos con', verTodos: 'Ver todos los trabajos',
+      anterior: 'Trabajo anterior', siguiente: 'Trabajo siguiente', pagina: 'Página',
     },
     proyectos: {
       titulo: 'Lo que ya construimos',
@@ -209,6 +213,10 @@ export const textos = {
       visitar: 'Visit',
       proxima: 'The next one? Yours',
       proximaBajada: 'Tell us your idea and we will take it live.',
+      buscar: 'Search by name, industry or technology', limpiar: 'Clear search',
+      uno: 'project', varios: 'projects', de: 'of',
+      sinResultados: 'We found no projects matching', verTodos: 'See all projects',
+      anterior: 'Previous project', siguiente: 'Next project', pagina: 'Page',
     },
     proyectos: {
       titulo: "What we've already built",

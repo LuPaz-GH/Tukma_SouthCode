@@ -1087,3 +1087,38 @@
   .tk-equipos, .tk-vitrina-ficha, .tk-cel { opacity: 1; transform: none; transition: none; }
   .tk-visible .tk-compu-pantalla img, .tk-visible .tk-cel-pantalla img { animation: none; }
 }
+
+/* Buscador y paginado de trabajos */
+.tk-buscador { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 3.5rem; scroll-margin-top: 110px; }
+.tk-buscador-campo {
+  display: flex; align-items: center; gap: .7rem; flex: 1 1 320px; max-width: 520px; margin: 0;
+  padding: .3rem .5rem .3rem 1.1rem; border-radius: 999px;
+  background: rgba(10, 13, 24, .75); border: 1px solid rgba(92, 225, 255, .25);
+  transition: border-color .25s, box-shadow .25s;
+}
+.tk-buscador-campo:focus-within { border-color: var(--tk-lima); box-shadow: 0 0 22px rgba(61, 255, 31, .18); }
+.tk-buscador-campo > i { color: var(--tk-celeste); }
+.tk-buscador-campo input {
+  flex: 1; min-width: 0; height: 40px; border: 0; outline: 0; background: none; color: var(--tk-texto); font-size: .95rem;
+}
+.tk-buscador-campo input::placeholder { color: var(--tk-gris); opacity: .8; }
+.tk-buscador-campo input::-webkit-search-cancel-button { display: none; }
+.tk-buscador-campo button {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0;
+  background: rgba(92, 225, 255, .1); color: var(--tk-texto); transition: background .2s, color .2s;
+}
+.tk-buscador-campo button:hover { background: var(--tk-lima); color: #020308; }
+.tk-buscador-cuenta {
+  font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tk-gris);
+}
+.tk-buscador-vacio {
+  padding: 3rem 1.5rem; text-align: center; border: 1px dashed rgba(92, 225, 255, .3); border-radius: 16px;
+}
+.tk-buscador-vacio p { color: #c9d4ea; margin: 0 0 1rem; }
+.tk-buscador-vacio strong { color: #fff; }
+.tk-buscador-vacio button {
+  padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid rgba(61, 255, 31, .5); background: none;
+  color: var(--tk-lima); font-weight: 600; transition: background .2s, color .2s;
+}
+.tk-buscador-vacio button:hover { background: var(--tk-lima); color: #020308; }
+.tk-trabajos-paginador { margin-top: 3.5rem; }
