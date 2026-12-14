@@ -48,4 +48,23 @@ export const trabajos = [
     stack: [], // completar con las tecnologías que usaron
     capturas: { pc: '/trabajos/mitienda-pc.jpg', movil: '/trabajos/mitienda-movil.jpg' },
   },
+  {
+    nombre: 'Atelier Hair & Beauty',
+    url: 'https://peluqueria-web-6wde.onrender.com',
+    dominio: 'peluqueria-web-6wde.onrender.com',
+    anio: 2026,
+    rubro: { es: 'Peluquería · tienda y turnos', en: 'Hair salon · shop & bookings' },
+    texto: {
+      es: 'La web de una peluquería con estética editorial: tienda de productos profesionales con carrito, reserva de turnos online y cuentas para clientes.',
+      en: 'A hair salon website with an editorial look: a shop of professional products with a cart, online appointment booking and customer accounts.',
+    },
+    destacados: [
+      { es: 'Reserva de turnos online', en: 'Online appointment booking' },
+      { es: 'Tienda con carrito', en: 'Shop with cart' },
+      { es: 'Cuentas de clientes', en: 'Customer accounts' },
+      { es: 'Productos por categoría', en: 'Products by category' },
+    ],
+    stack: ['Blazor', '.NET'],
+    capturas: { pc: '/trabajos/atelier-pc.jpg', movil: '/trabajos/atelier-movil.jpg' },
+  },
 ]
